@@ -1115,7 +1115,7 @@
                         <StackPanel Grid.Column="1" Margin="8,0,4,0">
                             <TextBlock Text="MyList" FontSize="{DynamicResource Token.TextXs}" />
                             <TextBlock Style="{StaticResource Simple.MonoText}"
-                                       Text="{Binding AllItems.Count, StringFormat={}{0} items}" />
+                                       Text="{Binding AllItems.Count, Converter={StaticResource ItemCountConverter}}" />
                         </StackPanel>
                         <Button Grid.Column="2"
                                 Style="{StaticResource Simple.IconButton}"
@@ -1156,7 +1156,7 @@
                                            Text="{Binding SelectedCollection.Name}" />
                                 <StackPanel Orientation="Horizontal" Margin="0,3,0,0">
                                     <TextBlock Style="{StaticResource Simple.MetaText}"
-                                               Text="{Binding SelectedCollection.Items.Count, StringFormat={}{0} items}" />
+                                               Text="{Binding SelectedCollection.Items.Count, Converter={StaticResource ItemCountConverter}}" />
                                     <Ellipse Width="2"
                                              Height="2"
                                              Fill="{DynamicResource Token.TextTertiaryBrush}"
@@ -1453,7 +1453,6 @@
                                      Tag="{Binding SelectedCollection}"
                                      SelectionMode="Extended"
                                      SelectionChanged="OnItemSelectionChanged"
-                                     ItemContainerStyle="{StaticResource Simple.ItemListBoxItem}"
                                      AlternationCount="9999"
                                      MouseLeftButtonUp="OnItemMouseLeftButtonUp"
                                      MouseDoubleClick="OnItemMouseDoubleClick"
@@ -1465,9 +1464,11 @@
                                 <ListBox.Style>
                                     <Style TargetType="ListBox" BasedOn="{StaticResource {x:Type ListBox}}">
                                         <Setter Property="ItemTemplate" Value="{StaticResource ListItemTemplate}" />
+                                        <Setter Property="ItemContainerStyle" Value="{StaticResource Simple.ItemListBoxItem}" />
                                         <Style.Triggers>
                                             <DataTrigger Binding="{Binding Settings.ViewMode}" Value="Grid">
                                                 <Setter Property="ItemTemplate" Value="{StaticResource GridItemTemplate}" />
+                                                <Setter Property="ItemContainerStyle" Value="{StaticResource Simple.CardListBoxItem}" />
                                                 <Setter Property="ItemsPanel">
                                                     <Setter.Value>
                                                         <ItemsPanelTemplate>
@@ -1481,6 +1482,7 @@
                                             </DataTrigger>
                                             <DataTrigger Binding="{Binding Settings.ViewMode}" Value="Icons">
                                                 <Setter Property="ItemTemplate" Value="{StaticResource IconItemTemplate}" />
+                                                <Setter Property="ItemContainerStyle" Value="{StaticResource Simple.CardListBoxItem}" />
                                                 <Setter Property="ItemsPanel">
                                                     <Setter.Value>
                                                         <ItemsPanelTemplate>

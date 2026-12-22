@@ -429,6 +429,21 @@
         </Setter>
     </Style>
 
+    <!-- Grid/Icons cards draw their own hover and selection; the container adds no chrome. -->
+    <Style x:Key="Simple.CardListBoxItem" TargetType="ListBoxItem">
+        <Setter Property="Margin" Value="4,3" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Cursor" Value="Hand" />
+        <Setter Property="FocusVisualStyle" Value="{StaticResource Simple.FocusVisual}" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListBoxItem">
+                    <ContentPresenter />
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
     <Style x:Key="Simple.ItemListBoxItem" TargetType="ListBoxItem">
         <Setter Property="Margin" Value="0,1" />
         <Setter Property="Padding" Value="10,6" />

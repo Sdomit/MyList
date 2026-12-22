@@ -3,7 +3,7 @@
 ; Build:  ISCC.exe packaging\MyList.iss   (run from the repo root)
 
 #define MyAppName "MyList"
-#define MyAppVersion "1.8.0"
+#define MyAppVersion "1.8.1"
 #define MyAppPublisher "Sarmad Domit"
 #define MyAppExeName "MyList.exe"
 

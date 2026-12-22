@@ -24,6 +24,7 @@
             <converters:AccentPaletteToBrushConverter x:Key="AccentPaletteToBrushConverter" />
             <converters:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
             <converters:InverseBooleanConverter x:Key="InverseBooleanConverter" />
+            <converters:ItemCountConverter x:Key="ItemCountConverter" />
             <converters:MultiplyValueConverter x:Key="MultiplyValueConverter" />
             <converters:ItemCollectionActionContextConverter x:Key="ItemCollectionActionContextConverter" />
             <converters:CollectionEntryActionContextConverter x:Key="CollectionEntryActionContextConverter" />

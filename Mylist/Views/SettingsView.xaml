@@ -93,6 +93,7 @@
             <Setter Property="FontSize" Value="11.5" />
             <Setter Property="Margin" Value="0,3,18,0" />
             <Setter Property="MaxWidth" Value="460" />
+            <Setter Property="HorizontalAlignment" Value="Left" />
             <Setter Property="TextWrapping" Value="Wrap" />
         </Style>
 
